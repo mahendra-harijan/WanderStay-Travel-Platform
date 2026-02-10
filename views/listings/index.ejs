@@ -1,0 +1,147 @@
+<% layout("/layouts/boilerplate.ejs")%>
+
+<link rel="stylesheet" href="css/index.css">
+
+<!-- Search and Tax Toggle Section -->
+<div class="search-filter-container">
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-header">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <h3>Search Your Destination</h3>
+    </div>
+    <div class="search-box">
+      <i class="fa-solid fa-search search-icon"></i>
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Where do you want to stay? (e.g., beach, mountain, city...)"
+        aria-label="Search listings"
+      >
+      <button class="clear-search" id="clearSearch" aria-label="Clear search">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <div class="search-stats">
+      <i class="fa-solid fa-info-circle"></i>
+      <span id="searchStats">
+        <% if (alllisting && alllisting.length > 0) { %>
+          <%= alllisting.length %> listings available
+        <% } else { %>
+          0 listings available
+        <% } %>
+      </span>
+    </div>
+  </div>
+  
+  <!-- Tax Toggle Section -->
+  <div class="tax-toggle-section">
+    <div class="toggle-container">
+      <div class="toggle-switch">
+        <input type="checkbox" id="taxToggle" aria-label="Toggle tax display">
+        <span class="toggle-slider"></span>
+      </div>
+      <label for="taxToggle" class="toggle-label">
+        Show prices with GST
+      </label>
+    </div>
+    <h4>Display total after taxes</h4>
+  </div>
+</div>
+
+<!-- Category Filters - Now more compact and in single row -->
+<div id="filters">
+  <!-- All filter (active by default) -->
+  <div class="filter active" data-category="All">
+    <div><i class="fa-solid fa-globe"></i></div>
+    <p>All</p>
+  </div>
+  
+  <!-- Category filters -->
+  <div class="filter" data-category="Trending">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>Trending</p>
+  </div>
+  
+  <div class="filter" data-category="Room">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>Room</p>
+  </div>
+  
+  <div class="filter" data-category="Iconic Cities">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Iconic Cities</p>
+  </div>
+  
+  <div class="filter" data-category="Mountains">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Mountains</p>
+  </div>
+  
+  <div class="filter" data-category="Castels">
+    <div><i class="fa-brands fa-fort-awesome"></i></div>
+    <p>Castels</p>
+  </div>
+  
+  <div class="filter" data-category="Amazing Pools">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Amazing Pools</p>
+  </div>
+  
+  <div class="filter" data-category="Camping">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+  </div>
+  
+  <div class="filter" data-category="Farms">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>Farms</p>
+  </div>
+  
+  <div class="filter" data-category="Arctic">
+    <div><i class="fa-regular fa-snowflake"></i></div>
+    <p>Arctic</p>
+  </div>
+</div>
+
+<!-- Listings Container -->
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 row-cols-1" id="listingsContainer">
+  <% if (alllisting && alllisting.length > 0) { %>
+    <% for (let list of alllisting) { %>
+      <div class="col mb-3 listing-item" 
+           data-category="<%= list.category || 'All' %>"
+           data-title="<%= list.title.toLowerCase() %>"
+           data-location="<%= list.location.toLowerCase() %>"
+           data-description="<%= list.description.toLowerCase() %>"
+           data-price="<%= list.price %>">
+        <a href="/listing/<%= list._id %>" class="listing-card">
+          <div class="card">
+            <img src="<%= list.image.url %>" class="card-img-top" alt="<%= list.title %>">
+            <span class="badge"><%= list.category || 'Uncategorized' %></span>
+            <div class="card-body">
+              <h5 class="card-title"><%= list.title %></h5>
+              <p class="card-text"><%= list.description.substring(0, 100) %>...</p>
+              <div class="price-section">
+                <span class="price">₹<%= list.price.toLocaleString("en-IN") %> / night</span>
+                <span class="tax-info">(+18% GST: ₹<%= Math.round(list.price * 0.18).toLocaleString("en-IN") %>)</span>
+                <div class="location">
+                  <i class="fa-solid fa-location-dot"></i> <%= list.location %>, <%= list.country %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  <% } else { %>
+    <div class="col-12">
+      <div class="no-results-container">
+        <i class="fa-solid fa-home"></i>
+        <h3>No Listings Available</h3>
+        <p>We couldn't find any listings at the moment. Please check back later or try adding a new listing.</p>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script src="js/index.js"></script>

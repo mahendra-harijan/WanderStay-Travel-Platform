@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="css/navbar.css">
+
+<nav class="navbar navbar-expand-lg bg-body-light sticky-top">
+  <div class="container-fluid">
+    <!-- Logo on Left -->
+    <a class="navbar-brand" href="/listing">
+      <i class="fa-regular fa-compass"></i>
+      <span class="logo-text">WanderStay</span>
+    </a>
+    
+    <!-- Mobile Auth Buttons - Show between logo and menu toggle -->
+    <div class="mobile-auth-buttons">
+      <% if(currUser) { %>
+        <!-- For logged in users: Logout button -->
+        <a href="/logout" class="mobile-auth-btn mobile-logout-btn" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+        <!-- Add button for logged in users -->
+        <a href="/listing/new" class="mobile-auth-btn" title="Add Listing">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add</span>
+        </a>
+      <% } else { %>
+        <!-- For non-logged in users: Sign Up and Login buttons -->
+        <a href="/signup" class="mobile-auth-btn" title="Sign Up">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Sign Up</span>
+        </a>
+        <a href="/login" class="mobile-auth-btn" title="Login">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Login</span>
+        </a>
+      <% } %>
+    </div>
+    
+    <!-- Menu Toggle on Right -->
+    <button class="navbar-toggler" type="button" id="mobileMenuToggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <!-- Desktop Navigation (Hidden on mobile) -->
+    <div class="navbar-left">
+      <!-- Desktop Navigation -->
+      <ul class="desktop-nav">
+        <li class="desktop-nav-item" style="--item-index: 0;">
+          <a class="nav-link" href="/listing" id="allListingsLink">
+            <i class="fa-solid fa-house me-1"></i>All Listings
+          </a>
+        </li>
+      </ul>
+    </div>
+    
+    <!-- Desktop User Actions (Hidden on mobile) -->
+    <div class="navbar-right">
+      <% if(currUser) { %>
+        <!-- Logged in user - Desktop view -->
+        <div class="user-welcome">
+          <i class="fa-solid fa-user-circle"></i>
+          <span>Welcome, <%= currUser.username %></span>
+        </div>
+        
+        <a class="nav-button btn-add-listing" href="/listing/new" title="Add New Listing">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add New Listing</span>
+        </a>
+        
+        <a class="nav-button btn-logout" href="/logout" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+        
+      <% } else { %>
+        <!-- Not logged in - Desktop view -->
+        <a class="nav-button btn-add-listing" href="/listing/new" title="Add New Listing">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add New Listing</span>
+        </a>
+        
+        <a class="nav-button btn-signup" href="/signup" title="Sign Up">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Sign Up</span>
+        </a>
+        
+        <a class="nav-button btn-login" href="/login" title="Login">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Login</span>
+        </a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<!-- Side Panel for Mobile -->
+<div class="side-panel-overlay" id="sidePanelOverlay"></div>
+<div class="side-panel" id="sidePanel">
+  <div class="side-panel-header">
+    <h3><i class="fa-regular fa-compass me-2"></i>WanderStay</h3>
+    <button class="close-panel" id="closePanel">&times;</button>
+  </div>
+  
+  <div class="side-panel-body">
+    <% if(currUser) { %>
+      <div class="side-user-info">
+        <p><i class="fa-solid fa-user-circle"></i>Welcome, <%= currUser.username %></p>
+      </div>
+    <% } %>
+    
+    <ul class="side-panel-nav">
+      <li>
+        <a href="/listing" id="sideAllListingsLink">
+          <i class="fa-solid fa-house"></i>
+          <span>All Listings</span>
+        </a>
+      </li>
+      
+      <% if(currUser) { %>
+        <li>
+          <a href="/listing/new">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add New Listing</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/logout" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </li>
+      <% } else { %>
+        <li>
+          <a href="/listing/new">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add New Listing</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/signup">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Sign Up</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+          </a>
+        </li>
+      <% } %>
+    </ul>
+  </div>
+</div>
+
+<script src="js/navbar.js"></script>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/about.css">
+</head>
+<body>
+    <!-- Include Navigation -->
+   
+
+    <!-- Company Header Section -->
+    <section class="company-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1 class="mb-3">About <%= company.projectName %></h1>
+                    <p class="lead">A portfolio project by <%= company.developer %> - Demonstrating full-stack development skills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Details Section -->
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <a href="/listing" class="back-to-home">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+
+       
+
+        <!-- Project Information -->
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <!-- Project Overview with Dynamic Data -->
+                <div class="card company-card mb-5">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="fas fa-code me-2"></i>Project Overview</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-4"><strong><%= company.projectName %></strong> is a comprehensive full-stack web application developed as a portfolio project by <strong><%= company.developer %></strong>.</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-laptop-code text-primary me-2"></i>Technical Stack</h5>
+                                <ul>
+                                    <% company.technologies.forEach(tech => { %>
+                                        <li><%= tech %></li>
+                                    <% }); %>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-feather-alt text-primary me-2"></i>Key Features</h5>
+                                <ul>
+                                    <% company.features.forEach(feature => { %>
+                                        <li><%= feature %></li>
+                                    <% }); %>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Development Timeline -->
+                        <div class="mt-4">
+                            <h6><i class="fas fa-calendar-alt text-primary me-2"></i>Development Timeline</h6>
+                            <p class="mb-0"><%= company.startDate %> to <%= company.endDate %></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Developer Information with Dynamic Links -->
+                <div class="founder-section text-center">
+                    <div class="profile-img-small-container mb-3">
+        <div class="profile-img-wrapper-small">
+            <img src="/image/photo.jpg" 
+                 alt="Mahendra Harijan" 
+                 class="profile-img-small"
+                 loading="lazy">
+        </div>
+                    <h3><%= company.developer %></h3>
+                    <p class="text-muted">Full Stack Developer & Project Creator</p>
+                    <p>This project was independently developed to showcase web development skills and understanding of modern full-stack technologies.</p>
+                    
+                    <div class="mt-4">
+                        <a href="<%= company.links.github %>" class="btn btn-outline-primary me-2" target="_blank">
+                            <i class="fab fa-github me-1"></i> GitHub
+                        </a>
+                        <a href="<%= company.links.linkedin %>" class="btn btn-outline-primary me-2" target="_blank">
+                            <i class="fab fa-linkedin me-1"></i> LinkedIn
+                        </a>
+                        <a href="mailto:<%= company.links.email %>" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Dynamic Project Details -->
+                <div class="card company-card">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="fas fa-info-circle me-2"></i>Project Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Dynamic Links -->
+                        <div class="company-detail">
+                            <div class="detail-label">Source Code:</div>
+                            <div class="detail-value">
+                                <a href="<%= company.links.github %>" target="_blank" class="text-decoration-none">
+                                    <%= company.links.github.replace('https://', '') %>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="company-detail">
+                            <div class="detail-label">Developer Portfolio:</div>
+                            <div class="detail-value">
+                                <a href="<%= company.links.portfolio %>" target="_blank" class="text-decoration-none">
+                                    <%= company.links.portfolio.replace('https://', '') %>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Disclaimer from Backend -->
+                        <div class="alert alert-warning mt-4">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Note:</strong> <%= company.disclaimer %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Optional) -->
+                <!-- In your EJS file (aboutus.ejs or contact.ejs) -->
+<div class="contact-section mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">
+                <i class="fas fa-envelope me-2"></i>
+                Contact Developer
+            </h3>
+            <p class="mb-0 small opacity-75">Get in touch for feedback or opportunities</p>
+        </div>
+        
+        <div class="card-body p-4">
+            <!-- Form Container -->
+            <div id="form-container">
+                <!-- Success Message (Initially Hidden) -->
+                <div id="success-message" class="alert alert-success d-none">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle fa-2x me-3"></i>
+                        <div>
+                            <h5 class="mb-1">Message Sent Successfully!</h5>
+                            <p class="mb-0">Thank you for your message. I'll respond within 24 hours.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-success btn-sm mt-3" id="send-another">
+                        <i class="fas fa-plus me-1"></i> Send Another Message
+                    </button>
+                </div>
+
+                <!-- Error Message (Initially Hidden) -->
+                <div id="error-message" class="alert alert-danger d-none">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                        <div>
+                            <h5 class="mb-1">Message Failed to Send</h5>
+                            <p id="error-text" class="mb-0">Please try again or contact me directly.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-danger btn-sm me-2" id="try-again">
+                            <i class="fas fa-redo me-1"></i> Try Again
+                        </button>
+                        <a href="mailto:mahendra201118@gmail.com" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-envelope me-1"></i> Email Directly
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contact-form" novalidate>
+                    <div class="row g-3">
+                        <!-- Name Field -->
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-user me-1"></i> Full Name *
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="name" 
+                                   name="name" 
+                                   placeholder="Enter your full name"
+                                   required>
+                            <div class="invalid-feedback" id="name-error">
+                                Please enter your name (minimum 2 characters)
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-1"></i> Email Address *
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="email" 
+                                   name="email" 
+                                   placeholder="your.email@example.com"
+                                   required>
+                            <div class="invalid-feedback" id="email-error">
+                                Please enter a valid email address
+                            </div>
+                        </div>
+
+                        <!-- Subject Field -->
+                        <div class="col-12">
+                            <label for="subject" class="form-label">
+                                <i class="fas fa-tag me-1"></i> Subject *
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="subject" 
+                                   name="subject" 
+                                   placeholder="What is this regarding?"
+                                   required>
+                            <div class="invalid-feedback" id="subject-error">
+                                Please enter a subject (minimum 3 characters)
+                            </div>
+                        </div>
+
+                        <!-- Message Field -->
+                        <div class="col-12">
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment-dots me-1"></i> Message *
+                            </label>
+                            <textarea class="form-control" 
+                                      id="message" 
+                                      name="message" 
+                                      rows="5" 
+                                      placeholder="Type your message here..."
+                                      required></textarea>
+                            <div class="invalid-feedback" id="message-error">
+                                Please enter a message (minimum 10 characters)
+                            </div>
+                            <div class="form-text">
+                                <span id="char-count">0</span> / 500 characters
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="col-12">
+                            <button type="submit" 
+                                    class="btn btn-primary btn-lg w-100 py-3" 
+                                    id="submit-btn">
+                                <span class="submit-text">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    Send Message
+                                </span>
+                                <span class="loading-spinner d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" 
+                                          role="status" 
+                                          aria-hidden="true"></span>
+                                    Sending...
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Privacy Note -->
+                        <div class="col-12">
+                            <div class="form-text text-center small">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Your information is secure. I'll only use it to respond to your message.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card-footer bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        Typically responds within 24 hours
+                    </small>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Dynamic Year -->
+    <footer class="footer bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><%= company.projectName %></h5>
+                    <p class="mb-0">Portfolio Project by <%= company.developer %></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">&copy; <%= currentYear %> <%= company.developer %>. For demonstration purposes only.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/about.js"></script>
+</body>
+</html>
