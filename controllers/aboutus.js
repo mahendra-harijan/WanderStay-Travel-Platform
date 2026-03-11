@@ -3,16 +3,17 @@ module.exports.renderAboutPage = (req, res) => {
     const companyInfo = {
         projectName: "Wanderstay Travel Platform",
         developer: "Mahendra Harijan",
-        startDate: "October 2024",
-        endDate: "December 2024",
+        startDate: "Nov 2025",
+        endDate: "Dec 2025",
         profileImage: "/image/photo.jpg",
         technologies: ["Node.js", "Express.js", "MongoDB", "EJS", "Bootstrap 5"],
         features: ["User Authentication", "CRUD Operations", "Image Upload"],
         links: {
-            github: "https://github.com/mahendraharijan/wanderlust",
-            linkedin: "https://linkedin.com/in/mahendraharijan",
-            portfolio: "https://mahendra-harijan.netlify.app",
-            email: "mahendra201118@gmail.com"
+            github: "https://github.com/mahendra-harijan/",
+            githubsource: "https://github.com/mahendra-harijan/WanderStay-Travel-Platform",
+            linkedin: "https://linkedin.com/in/mahendra-harijan",
+            portfolio: "https://mahendraharijan.me",
+            email: "mahendra.harijan093@gmail.com"
         }
     };
 

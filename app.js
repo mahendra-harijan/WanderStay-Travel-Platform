@@ -79,6 +79,12 @@ app.use("/listing",listingRoute);
 app.use("/listing/:id/reviews",reviewRoute);
 app.use("/",userRoute);
 app.use("/",aboutRoute);
+app.get("/",(req,res)=>{
+    res.redirect("/listing");
+})
+app.get("/ping",(req,res)=>{
+    res.send("Server is running");
+});
 
 
 
